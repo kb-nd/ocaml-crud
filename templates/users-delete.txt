@@ -1,0 +1,18 @@
+
+                    <div x-data="{ confirming: false }" style="display:inline;">
+                        <button type="button" 
+                                x-show="!confirming" 
+                                @click="confirming = true" 
+                                style="color: red;">
+                            Törlés
+                        </button>
+
+                        <div x-show="confirming" x-cloak style="display:block;">
+                            <span style="font-size: 0.8em; color: gray;">Biztos?</span>
+                            <form method="POST" action="/api/users/{{ user.id }}?_method=DELETE" style="display:inline;">
+                                {{ csrf_tag | safe }}
+                                <button type="submit" style="color: darkred; font-weight: bold;">Igen!</button>
+                            </form>
+                            <button type="button" @click="confirming = false" style="color: gray;">Mégse</button>
+                        </div>
+                    </div>                    

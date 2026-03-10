@@ -1,0 +1,13 @@
+ (library
+ (name crud)
+ (libraries 
+   lwt 
+   caqti 
+   caqti-lwt.unix          
+   caqti-driver-sqlite3)) 
+
+ 
+
+
+
+

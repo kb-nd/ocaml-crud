@@ -1,0 +1,36 @@
+{% extends "templates/base.html" %}
+
+{% block content %}
+<h1>Felhasználók listája</h1>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Név</th>
+            <th>Email</th>
+            <th>Műveletek</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+                <a href="/users/edit/{{ user.id }}" style="margin-right: 10px;">
+                    <button type="button">Módosítás</button>
+                </a>
+
+                <form method="POST" action="/api/users/{{ user.id }}?_method=DELETE" style="display:inline;">
+                    {{ csrf_tag | safe }}
+                    <button type="submit" style="color: red;">Törlés</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+

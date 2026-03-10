@@ -1,0 +1,21 @@
+
+//Lekérdezés:
+curl http://localhost:8080/api/users
+
+curl http://localhost:8080/api/users/1
+
+//Hozzáadás:
+curl -X POST -d '{"name":"Bill11","email":"bill11@x.hu"}' http://localhost:8080/api/users
+
+//User módosítása
+curl -X PUT -d '{"name": "Alice mod 222", "email": "alice222@example.com"  }' http://localhost:8080/api/users/1
+
+//Törlés
+curl -X DELETE http://localhost:8080/api/users/1
+
+//Webes html lista:
+//Hozzáadás:
+http://192.168.0.45:8080/users
+
+
+

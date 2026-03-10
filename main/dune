@@ -1,0 +1,10 @@
+(executable
+ (name main)
+ (public_name ocaml_crud)
+ (libraries 
+  dream 
+  crud     ; Feltételezve, hogy a lib/dune-ben (name crud) van megadva
+  lwt 
+  yojson 
+  jingoo)
+ )

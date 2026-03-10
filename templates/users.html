@@ -1,0 +1,54 @@
+{% extends "templates/base.html" %}
+
+{% block content %}
+<div x-data="{ search: '' }">
+    <h1>Felhasználók listája</h1>
+
+    <div style="margin-bottom: 20px;">
+        <input 
+            type="text" 
+            x-model="search" 
+            placeholder="Keresés név vagy email alapján..." 
+            style="padding: 8px; width: 300px;"
+        >
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Név</th>
+                <th>Email</th>
+                <th>Műveletek</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr x-show="
+                '{{ user.name }}'.toLowerCase().includes(search.toLowerCase()) || 
+                '{{ user.email }}'.toLowerCase().includes(search.toLowerCase())
+            ">
+                <td>{{ loop.index }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                    <a href="/users/edit/{{ user.id }}"><button>Módosítás</button></a>
+                    
+                    <form method="POST" action="/api/users/{{ user.id }}?_method=DELETE" style="display:inline; margin-left: 10px;"
+                          onsubmit="return confirm('Biztosan törlöd?');">
+                        {{ csrf_tag | safe }}
+                        <button type="submit" style="color: red;">Törlés</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <template x-if="$el.parentElement.querySelectorAll('tbody tr:not([style*=\'display: none\'])').length === 0">
+        <p style="margin-top: 10px; color: gray;">Nincs a keresésnek megfelelő felhasználó.</p>
+    </template>
+</div>
+{% endblock %}
+
+

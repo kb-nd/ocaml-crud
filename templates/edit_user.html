@@ -1,0 +1,21 @@
+{% extends "templates/base.html" %}
+
+{% block content %}
+    <h1>Felhasználó szerkesztése</h1>
+    <form method="POST" action="/users/edit/{{ user.id }}">
+        {{ csrf_tag | safe }}
+        
+        <div style="margin-bottom: 10px;">
+            <label>Név:</label><br>
+            <input type="text" name="name" value="{{ user.name }}" required>
+        </div>
+        
+        <div style="margin-bottom: 10px;">
+            <label>Email:</label><br>
+            <input type="email" name="email" value="{{ user.email }}" required>
+        </div>
+        
+        <button type="submit">Mentés</button>
+        <a href="/users">Mégse</a>
+    </form>
+{% endblock %}
